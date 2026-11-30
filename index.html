@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jenica Loterte — Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Syne', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body class="bg-[#F2F1ED] text-[#111111] antialiased">
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState } = React;
+
+    const PORTFOLIO_DATA = {
+      brandName: "LOTERTE",
+      fullName: "Jenica Loterte",
+      role: "BS Information Technology Student",
+      university: "Adamson University — Block IT. 101",
+      welcomeMessage:
+        "Welcome to my digital portfolio. I am an Information Technology student at Adamson University blending minimalist front-end aesthetics, structured C# systems, and visual storytelling.",
+      mainPhoto: "./portrait-main.jpg",
+      secondaryPhoto: "./portrait-cosplay.jpg",
+      email: "jenica.loterte@adamson.edu.ph", 
+      github: "https://github.com/yourusername", 
+      linkedin: "https://linkedin.com/in/yourusername", 
+      education: [
+        {
+          period: "2026 — PRESENT",
+          degree: "Bachelor of Science in Information Technology",
+          institution: "Adamson University — Manila, Philippines",
+          details:
+            "Block IT. 101 | Coursework: Fundamentals of Programming (C#), Web Development (HTML/CSS/ReactJS), Readings in Philippine History, and Digital Ethics.",
+        },
+        {
+          period: "SENIOR HIGH SCHOOL",
+          degree: "Academic / ICT Strand",
+          institution: "Graduated with Honors",
+          details:
+            "Developed foundational skills in visual layout design, digital communication, and introductory programming logic.",
+        },
+      ],
+      about: [
+        {
+          tag: "COSPLAY & STYLING",
+          title: "Character Aesthetics",
+          desc: "Exploring closet cosplay and minimalist editorial styling focused on sharp silhouettes, monochrome palettes, and character-inspired details.",
+        },
+        {
+          tag: "DIGITAL ART & DESIGN",
+          title: "Visual Storytelling",
+          desc: "Designing social-issue posters, moodboards, and graphic layouts using Canva and Pinterest inspired by dark fantasy webnovels.",
+        },
+        {
+          tag: "SYSTEMS & WEB",
+          title: "Interactive Development",
+          desc: "Building responsive web pages and collaborative C# console inventory and user-management tools using Git version control.",
+        },
+      ],
+      skills: [
+        {
+          category: "LANGUAGES",
+          items: ["C#", "JavaScript (ES6+)", "HTML5", "CSS3"],
+        },
+        {
+          category: "FRAMEWORKS & UI",
+          items: ["ReactJS", "Tailwind CSS", "Responsive Grid & Flexbox"],
+        },
+        {
+          category: "TOOLS & DEPLOYMENT",
+          items: ["Git & GitHub", "Git Bash", "VS Code", "Vercel"],
+        },
+        {
+          category: "CREATIVE SUITE",
+          items: ["Canva", "Digital Poster Art", "UI Wireframing"],
+        },
+      ],
+    };
+
+    function Navbar() {
+      const [menuOpen, setMenuOpen] = useState(false);
+
+      return (
+        <header className="sticky top-0 z-50 bg-[#F2F1ED]/95 backdrop-blur-sm border-b border-[#111111]/10">
+          <div className="bg-[#111111] text-[#F2F1ED] text-[10px] tracking-[0.2em] uppercase py-2 px-6 flex justify-between items-center">
+            <span>PORTFOLIO EDITION — AY 2026–2027</span>
+            <span className="hidden sm:inline">{PORTFOLIO_DATA.university}</span>
+          </div>
+
+          <nav className="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+            <div className="hidden md:flex items-center space-x-8 text-xs tracking-[0.18em] uppercase font-medium">
+              <a href="#home" className="hover:opacity-60 transition">Home</a>
+              <a href="#education" className="hover:opacity-60 transition">Education</a>
+              <a href="#about" className="hover:opacity-60 transition">About Me</a>
+              <a href="#skills" className="hover:opacity-60 transition">Skills</a>
+            </div>
+
+            <a href="#home" className="font-display text-2xl sm:text-3xl font-extrabold tracking-[0.12em] uppercase">
+              {PORTFOLIO_DATA.brandName}
+            </a>
+
+            <div className="hidden md:flex items-center space-x-6 text-xs tracking-[0.18em] uppercase font-medium">
+              <a href="#contact" className="hover:opacity-60 transition">Contact</a>
+              <a
+                href={PORTFOLIO_DATA.github}
+                target="_blank"
+                rel="noreferrer"
+                className="bg-[#111111] text-[#F2F1ED] px-4 py-2 text-[11px] hover:bg-[#333333] transition"
+              >
+                GitHub ↗
+              </a>
+            </div>
+
+            <button
+              onClick={() => setMenuOpen(!menuOpen)}
+              className="md:hidden border border-[#111111] px-3 py-1.5 text-xs tracking-[0.15em] uppercase"
+            >
+              {menuOpen ? "Close" : "Menu"}
+            </button>
+          </nav>
+
+          {menuOpen && (
+            <div className="md:hidden border-t border-[#111111]/10 px-6 py-4 flex flex-col space-y-3 text-xs tracking-[0.18em] uppercase bg-[#F2F1ED]">
+              <a href="#home" onClick={() => setMenuOpen(false)}>Home</a>
+              <a href="#education" onClick={() => setMenuOpen(false)}>Education</a>
+              <a href="#about" onClick={() => setMenuOpen(false)}>About Me</a>
+              <a href="#skills" onClick={() => setMenuOpen(false)}>Skills</a>
+              <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
+            </div>
+          )}
+        </header>
+      );
+    }
+
+    function Hero() {
+      return (
+        <section id="home" className="max-w-7xl mx-auto px-6 pt-12 pb-20">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div className="lg:col-span-6 space-y-6">
+              <p className="text-xs tracking-[0.25em] uppercase text-[#555555]">
+                {PORTFOLIO_DATA.role}
+              </p>
+              <h1 className="font-display text-5xl sm:text-7xl font-extrabold uppercase tracking-tight leading-[0.95]">
+                {PORTFOLIO_DATA.fullName}
+              </h1>
+              <p className="text-sm sm:text-base text-[#333333] leading-relaxed max-w-lg">
+                {PORTFOLIO_DATA.welcomeMessage}
+              </p>
+              <div className="pt-2 flex flex-wrap gap-4">
+                <a
+                  href="#education"
+                  className="bg-[#111111] text-[#F2F1ED] px-6 py-3.5 text-xs tracking-[0.2em] uppercase font-medium hover:bg-[#333333] transition"
+                >
+                  Explore Profile ↓
+                </a>
+                <a
+                  href="#contact"
+                  className="border border-[#111111] text-[#111111] px-6 py-3.5 text-xs tracking-[0.2em] uppercase font-medium hover:bg-[#111111] hover:text-[#F2F1ED] transition"
+                >
+                  Contact Me
+                </a>
+              </div>
+            </div>
+
+            <div className="lg:col-span-6">
+              <div className="relative bg-[#E5E3DD] aspect-[4/5] max-w-md mx-auto overflow-hidden border border-[#111111]/15">
+                <img
+                  src={PORTFOLIO_DATA.mainPhoto}
+                  alt={PORTFOLIO_DATA.fullName}
+                  className="w-full h-full object-cover object-center"
+                />
+                <div className="absolute bottom-4 left-4 bg-[#F2F1ED]/95 px-3 py-1.5 text-[10px] tracking-[0.2em] uppercase font-medium">
+                  MANILA, PH — 2026
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    function Education() {
+      return (
+        <section id="education" className="bg-[#111111] text-[#F2F1ED] py-20 px-6">
+          <div className="max-w-7xl mx-auto">
+            <div className="border-b border-[#F2F1ED]/20 pb-6 mb-12">
+              <p className="text-[11px] tracking-[0.25em] uppercase text-[#A0A0A0] mb-2">
+                01 / ACADEMIC ARCHIVE
+              </p>
+              <h2 className="font-display text-3xl sm:text-5xl font-extrabold uppercase tracking-tight">
+                Educational Background
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              {PORTFOLIO_DATA.education.map((edu, index) => (
+                <div key={index} className="border border-[#F2F1ED]/15 p-8 bg-[#181818] flex flex-col justify-between">
+                  <div>
+                    <span className="text-[11px] tracking-[0.2em] uppercase text-[#A0A0A0]">
+                      {edu.period}
+                    </span>
+                    <h3 className="text-xl sm:text-2xl font-semibold mt-3 mb-2">
+                      {edu.degree}
+                    </h3>
+                    <p className="text-xs tracking-[0.15em] uppercase text-[#D4D4D4] mb-4">
+                      {edu.institution}
+                    </p>
+                  </div>
+                  <p className="text-sm text-[#B0B0B0] leading-relaxed border-t border-[#F2F1ED]/10 pt-4">
+                    {edu.details}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    function About() {
+      return (
+        <section id="about" className="max-w-7xl mx-auto py-20 px-6">
+          <div className="border-b border-[#111111]/15 pb-6 mb-12">
+            <p className="text-[11px] tracking-[0.25em] uppercase text-[#555555] mb-2">
+              02 / INTERESTS & HOBBIES
+            </p>
+            <h2 className="font-display text-3xl sm:text-5xl font-extrabold uppercase tracking-tight">
+              About Me
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-4 bg-[#E5E3DD] aspect-[3/4] overflow-hidden border border-[#111111]/15">
+              <img
+                src={PORTFOLIO_DATA.secondaryPhoto}
+                alt="Personal style and cosplay"
+                className="w-full h-full object-cover"
+              />
+            </div>
+
+            <div className="lg:col-span-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+              {PORTFOLIO_DATA.about.map((item, idx) => (
+                <div key={idx} className="border border-[#111111]/15 p-6 bg-[#F8F7F4] flex flex-col justify-between h-full">
+                  <div>
+                    <p className="text-[10px] tracking-[0.22em] uppercase text-[#666666] mb-3">
+                      {item.tag}
+                    </p>
+                    <h3 className="text-lg font-semibold uppercase tracking-wide mb-3">
+                      {item.title}
+                    </h3>
+                    <p className="text-sm text-[#444444] leading-relaxed">
+                      {item.desc}
+                    </p>
+                  </div>
+                  <div className="pt-6 mt-6 border-t border-[#111111]/10 text-[11px] tracking-[0.18em] uppercase font-medium">
+                    0{idx + 1} — FOCUS
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    function Skills() {
+      return (
+        <section id="skills" className="bg-[#E8E6E0] py-20 px-6 border-y border-[#111111]/10">
+          <div className="max-w-7xl mx-auto">
+            <div className="mb-12">
+              <p className="text-[11px] tracking-[0.25em] uppercase text-[#555555] mb-2">
+                03 / TECHNICAL STACK
+              </p>
+              <h2 className="font-display text-3xl sm:text-5xl font-extrabold uppercase tracking-tight">
+                Skills & Tools
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {PORTFOLIO_DATA.skills.map((group, idx) => (
+                <div key={idx} className="bg-[#F2F1ED] p-6 border border-[#111111]/15">
+                  <h3 className="text-xs tracking-[0.2em] uppercase font-bold border-b border-[#111111] pb-3 mb-4">
+                    {group.category}
+                  </h3>
+                  <ul className="space-y-2.5 text-sm text-[#222222]">
+                    {group.items.map((skill, sIdx) => (
+                      <li key={sIdx} className="flex items-center justify-between">
+                        <span>{skill}</span>
+                        <span className="text-[10px] text-[#777777]">●</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
+
+    function Contact() {
+      return (
+        <footer id="contact" className="bg-[#111111] text-[#F2F1ED] py-20 px-6">
+          <div className="max-w-7xl mx-auto">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center border-b border-[#F2F1ED]/15 pb-14">
+              <div>
+                <p className="text-[11px] tracking-[0.25em] uppercase text-[#A0A0A0] mb-3">
+                  04 / CONNECT
+                </p>
+                <h2 className="font-display text-4xl sm:text-6xl font-extrabold uppercase tracking-tight leading-none">
+                  Let's Build Together.
+                </h2>
+              </div>
+
+              <div className="space-y-4">
+                <a
+                  href={`mailto:${PORTFOLIO_DATA.email}`}
+                  className="flex items-center justify-between border border-[#F2F1ED]/20 p-4 hover:bg-[#F2F1ED] hover:text-[#111111] transition"
+                >
+                  <span className="text-xs tracking-[0.18em] uppercase">{PORTFOLIO_DATA.email}</span>
+                  <span>↗</span>
+                </a>
+                <a
+                  href={PORTFOLIO_DATA.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center justify-between border border-[#F2F1ED]/20 p-4 hover:bg-[#F2F1ED] hover:text-[#111111] transition"
+                >
+                  <span className="text-xs tracking-[0.18em] uppercase">GitHub Profile</span>
+                  <span>↗</span>
+                </a>
+                <a
+                  href={PORTFOLIO_DATA.linkedin}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center justify-between border border-[#F2F1ED]/20 p-4 hover:bg-[#F2F1ED] hover:text-[#111111] transition"
+                >
+                  <span className="text-xs tracking-[0.18em] uppercase">LinkedIn Profile</span>
+                  <span>↗</span>
+                </a>
+              </div>
+            </div>
+
+            <div className="pt-8 flex flex-col sm:flex-row justify-between items-center text-[11px] tracking-[0.18em] uppercase text-[#888888]">
+              <p>© 2026 {PORTFOLIO_DATA.fullName}. ALL RIGHTS RESERVED.</p>
+              <p className="mt-2 sm:mt-0">BUILT WITH REACTJS & TAILWIND CSS</p>
+            </div>
+          </div>
+        </footer>
+      );
+    }
+
+    function App() {
+      return (
+        <div className="min-h-screen bg-[#F2F1ED] text-[#111111]">
+          <Navbar />
+          <main>
+            <Hero />
+            <Education />
+            <About />
+            <Skills />
+          </main>
+          <Contact />
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(<App />);
+  </script>
+</body>
+</html>
